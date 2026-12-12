@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane style="-fx-background-color: #151619;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ajedrez.controlador.ControladorJuego">
+    <center>
+        <StackPane style="-fx-background-color: #151619; -fx-padding: 24;">
+            <GridPane fx:id="tableroGrid" style="-fx-border-color: #08090B; -fx-border-width: 6; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 26, 0.25, 0, 8);" />
+        </StackPane>
+    </center>
+    <right>
+        <VBox prefWidth="300" style="-fx-background-color: #1F2125; -fx-border-color: #2C2F34; -fx-border-width: 0 0 0 1; -fx-padding: 24; -fx-spacing: 14;">
+            <VBox spacing="2">
+                <Label style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #F6F6F6;" text="AJEDREZ" />
+                <Label style="-fx-font-size: 12px; -fx-text-fill: #7E858D;" text="Proyecto JavaFX (FXML)" />
+            </VBox>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Circle fx:id="indicadorTurno" radius="7" style="-fx-fill: #F5F5F5; -fx-stroke: #0B0C0E; -fx-stroke-width: 1;" />
+                <Label fx:id="etiquetaTurno" style="-fx-text-fill: #F0F0F0; -fx-font-size: 16px; -fx-font-weight: bold;" text="Turno de las blancas" />
+            </HBox>
+            <Label fx:id="etiquetaEstado" style="-fx-padding: 9 12; -fx-background-radius: 8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-color: #2B2F35; -fx-text-fill: #C5CBD3;" text="Partida en curso" wrapText="true" maxWidth="Infinity" />
+            <Region prefHeight="1" style="-fx-background-color: #2C2F34;" />
+            <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #7E858D;" text="PIEZAS CAPTURADAS" />
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label style="-fx-font-size: 11px; -fx-text-fill: #9AA1A9;" text="Blancas capturan" />
+                <Label fx:id="capturadasBlancas" style="-fx-font-family: 'Segoe UI Symbol', 'Arial Unicode MS'; -fx-font-size: 20px; -fx-text-fill: #DADDE1;" text="—" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label style="-fx-font-size: 11px; -fx-text-fill: #9AA1A9;" text="Negras capturan" />
+                <Label fx:id="capturadasNegras" style="-fx-font-family: 'Segoe UI Symbol', 'Arial Unicode MS'; -fx-font-size: 20px; -fx-text-fill: #DADDE1;" text="—" />
+            </HBox>
+            <Region prefHeight="1" style="-fx-background-color: #2C2F34;" />
+            <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #7E858D;" text="MOVIMIENTOS" />
+            <ScrollPane fx:id="scrollMovimientos" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS" style="-fx-background: #18191C; -fx-background-color: #18191C; -fx-background-radius: 10; -fx-border-color: #2C2F34; -fx-border-radius: 10; -fx-padding: 4;">
+                <VBox fx:id="listaMovimientos" spacing="2" style="-fx-background-color: #18191C; -fx-padding: 4;" />
+            </ScrollPane>
+            <HBox alignment="CENTER" spacing="10">
+                <Button fx:id="botonDeshacer" onAction="#deshacerPartida" style="-fx-background-color: #34383F; -fx-text-fill: #F0F0F0; -fx-background-radius: 8; -fx-padding: 10 14; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text="Deshacer" />
+                <Button fx:id="botonNueva" onAction="#nuevaPartida" style="-fx-background-color: #4C8C6A; -fx-text-fill: #F0F0F0; -fx-background-radius: 8; -fx-padding: 10 14; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text="Nueva partida" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>
